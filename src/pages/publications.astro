@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { highlyCitedPublications, profile, scholarlyMetrics, selectedPublications } from '../data/site';
+import { highlyCitedPublications, profile, scholarlyMetrics } from '../data/site';
 import { booksAndChapters, conferencePapers, journalPapers, patents } from '../data/publications';
 ---
 
@@ -33,22 +33,7 @@ import { booksAndChapters, conferencePapers, journalPapers, patents } from '../d
           </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="section white">
-    <div class="container">
-      <div class="section-head"><p class="eyebrow">Recent work</p><div><h2>Selected publications</h2><p>Recent journal and conference contributions across integrated circuits, power conversion, control, and wireless energy transfer.</p></div></div>
-      <div class="publication-list">
-        {selectedPublications.map((pub) => (
-          <article class="publication">
-            <span class="pub-year">{pub.year}</span>
-            <div><h2>{pub.title}</h2><p>{pub.authors}</p><p><em>{pub.venue}</em></p></div>
-            <span class="pub-type">{pub.type}</span>
-          </article>
-        ))}
-      </div>
-      <p class="archive-note"><sup class="corr">*</sup> <strong>Corresponding author</strong>. Full list below marks Chi-Seng Lam in bold.</p>
+      <p class="archive-note"><sup class="corr">*</sup> <strong>Corresponding author</strong>. The full record below marks Chi-Seng Lam in bold.</p>
       <div class="profile-links">
         <a class="button" href={profile.googleScholar} target="_blank" rel="noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
         <a class="button secondary" href={profile.ieeeXplore} target="_blank" rel="noreferrer">IEEE Xplore <span aria-hidden="true">↗</span></a>
