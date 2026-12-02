@@ -35,10 +35,12 @@ export const scholarlyMetrics = {
 export const nav = [
   { href: '', label: 'Home' },
   { href: 'research/', label: 'Research' },
-  { href: 'people/', label: 'People' },
   { href: 'publications/', label: 'Publications' },
   { href: 'teaching/', label: 'Teaching' },
-  { href: 'awards-service/', label: 'Awards & Service' },
+  { href: 'service/', label: 'Service' },
+  { href: 'awards/', label: 'Awards' },
+  { href: 'people/', label: 'People' },
+  { href: 'memories/', label: 'Memories & Photos' },
   { href: 'openings-contact/', label: 'Openings / Contact' }
 ];
 
@@ -65,59 +67,73 @@ export const researchAreas = [
 
 export const selectedPublications = [
   {
+    year: '2026',
+    title: 'A 555-µm² Digital Temperature Sensor Operating from −45 °C to 140 °C in 65 nm CMOS: On-Chip Thermal Management of AI Processors',
+    authors: 'Y. Zhang, C.-W. U*, H. Yu, R. P. Martins, and C.-S. Lam*',
+    venue: 'IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 73, no. 11, pp. 7570–7582',
+    type: 'Journal'
+  },
+  {
+    year: '2026',
+    title: 'A Fast-Slow Two-Module High Power Density DC–DC Solution with Transient and Efficiency Improvements',
+    authors: 'J. Huang, Z. Tong, X. Mao, C.-S. Lam*, R. P. Martins, and Y. Lu*',
+    venue: 'IEEE Journal of Solid-State Circuits, vol. 61, no. 6, pp. 2764–2774',
+    type: 'Journal'
+  },
+  {
+    year: '2026',
+    title: 'A Wide-Output-Range High-Efficiency Wireless Power Transfer System Using a Cuk-Based Single-Stage Partial Power Conversion Architecture',
+    authors: 'M. Wu, I.-W. Iam, Z. Huang*, and C.-S. Lam*',
+    venue: 'IEEE Transactions on Power Electronics, vol. 41, no. 9, pp. 16643–16657',
+    type: 'Journal'
+  },
+  {
+    year: '2026',
+    title: 'A Dual-Channel Wireless Charging System with Strong Anti-Misalignment Capability for Single or Dual Automated Guided Vehicles',
+    authors: 'Y. Wu, I.-W. Iam*, Z. Yang, Z. Huang, and C.-S. Lam*',
+    venue: 'IEEE Transactions on Industrial Electronics, vol. 73, no. 8, pp. 11386–11398',
+    type: 'Journal'
+  },
+  {
+    year: '2026',
+    title: 'A Novel Three-Coil S-S-S Compensated IPT Converter with Seamless Compatibility for Multiple Receiver Types',
+    authors: 'C.-F. Ieong, H.-W. Wong, I.-W. Iam, and C.-S. Lam*',
+    venue: 'IEEE Transactions on Industrial Electronics, vol. 73, no. 4, pp. 5365–5375',
+    type: 'Journal'
+  },
+  {
+    year: '2026',
+    title: 'A Cost-Effective Simultaneous Wireless Power and Data Transfer System with High-Rate Half-Duplex Communication',
+    authors: 'Y. Luo, I.-W. Iam, Z. Yang, and C.-S. Lam*',
+    venue: 'IEEE Transactions on Power Electronics, vol. 41, no. 1, pp. 1430–1446',
+    type: 'Journal'
+  },
+  {
+    year: '2025',
+    title: 'A 20 MHz–1 MHz Dual-Loop Non-Uniform-Multi-Inductor Hybrid DC–DC Converter with Specified Inductor Current Allocation and Fast Transient Response',
+    authors: 'J. Huang, X. Mao, Z. Tong, Z. Yu, W. Yang, C.-S. Lam, R. P. Martins, and Y. Lu',
+    venue: 'IEEE International Solid-State Circuits Conference (ISSCC), San Francisco, CA, USA',
+    type: 'Conference'
+  },
+  {
     year: '2025',
     title: 'A Dual-Inductor Quad-Path Hybrid Buck Converter (2L4PHB) With Reduced Inductor Current',
-    authors: 'W.-L. Zeng, G. Cai, Y. Lu, S.-W. Sin, R. P. Martins, and C.-S. Lam',
+    authors: 'W.-L. Zeng, G. Cai, Y. Lu, S.-W. Sin, R. P. Martins, and C.-S. Lam*',
     venue: 'IEEE Journal of Solid-State Circuits, vol. 60, no. 9, pp. 3366–3378',
     type: 'Journal'
   },
   {
     year: '2025',
-    title: 'A 2-Channel Time-Interleaved Noise-Shaping SAR ADC Directly Powered by a DC–DC Converter',
-    authors: 'H. Gong, K. Li, W.-L. Zeng, M. Guo, C.-S. Lam, et al.',
-    venue: 'IEEE Transactions on Circuits and Systems I: Regular Papers',
+    title: 'Model and Data Hybrid Reinforcement Learning for Optimal Voltage–Current Control of Hybrid Active Power Filter',
+    authors: 'C. Gong and C.-S. Lam*',
+    venue: 'IEEE Transactions on Power Electronics, vol. 40, no. 9, pp. 12845–12857',
     type: 'Journal'
   },
   {
     year: '2024',
-    title: 'Model Predictive Robust Control for a Capacitive-Coupling Grid-Connected Inverter in Power Quality Compensation',
-    authors: 'P.-I. Chan, W.-K. Sou, and C.-S. Lam',
-    venue: '50th Annual Conference of the IEEE Industrial Electronics Society (IECON)',
-    type: 'Conference'
-  },
-  {
-    year: '2024',
-    title: 'A Wireless Charging System with Bipolar Partial Power Conversion for 400V/800V EV Battery',
-    authors: 'M. Wu, I.-W. Iam, C. Gong, and C.-S. Lam',
-    venue: '50th Annual Conference of the IEEE Industrial Electronics Society (IECON)',
-    type: 'Conference'
-  },
-  {
-    year: '2023',
-    title: 'A 95% Peak Efficiency Modified KY Converter With Improved Flying Capacitor Charging in DCM for IoT Applications',
-    authors: 'C. Pan, W.-L. Zeng, C.-S. Lam, S.-W. Sin, C. Zhan, and R. P. Martins',
-    venue: 'IEEE Journal of Solid-State Circuits, vol. 58, no. 11, pp. 3219–3230',
-    type: 'Journal'
-  },
-  {
-    year: '2023',
-    title: 'Reinforcement Learning Based Sliding Mode Control for a Hybrid STATCOM',
-    authors: 'C. Gong, W.-K. Sou, and C.-S. Lam',
-    venue: 'IEEE Transactions on Power Electronics, vol. 38, no. 6, pp. 6795–6800',
-    type: 'Journal'
-  },
-  {
-    year: '2021',
-    title: 'The Role of Renewable Energy System in Reshaping the Electrical Grid Scenario',
-    authors: 'G. Buticchi, C.-S. Lam, X. Ruan, M. Liserre, et al.',
-    venue: 'IEEE Open Journal of the Industrial Electronics Society, vol. 2, pp. 451–468',
-    type: 'Journal'
-  },
-  {
-    year: '2020',
-    title: 'A Single-Stage Inductive-Power-Transfer Converter for Constant-Power and Maximum-Efficiency Battery Charging',
-    authors: 'Z. Huang, C.-S. Lam, P.-I. Mak, R. P. Martins, S.-C. Wong, and C. K. Tse',
-    venue: 'IEEE Transactions on Power Electronics, vol. 35, no. 9, pp. 8973–8984',
+    title: 'Finite-Set Hybrid Model Predictive Control for a Thyristor-Controlled LC-Coupling Hybrid Active Power Filter',
+    authors: 'W.-K. Sou, P.-I. Chan, C. Gong, and C.-S. Lam*',
+    venue: 'IEEE Transactions on Industrial Electronics, vol. 71, no. 9, pp. 9994–10006',
     type: 'Journal'
   }
 ];
@@ -134,7 +150,7 @@ export const highlyCitedPublications = [
     year: '2012',
     citations: '223',
     title: 'Adaptive DC-Link Voltage-Controlled Hybrid Active Power Filters for Reactive Power Compensation',
-    authors: 'C.-S. Lam, W.-H. Choi, M.-C. Wong, and Y.-D. Han',
+    authors: 'C.-S. Lam*, W.-H. Choi, M.-C. Wong, and Y.-D. Han',
     venue: 'IEEE Transactions on Power Electronics, vol. 27, no. 4, pp. 1758–1772'
   },
   {
@@ -148,7 +164,7 @@ export const highlyCitedPublications = [
     year: '2012',
     citations: '149',
     title: 'Hysteresis Current Control of Hybrid Active Power Filters',
-    authors: 'C.-S. Lam, M.-C. Wong, and Y.-D. Han',
+    authors: 'C.-S. Lam*, M.-C. Wong, and Y.-D. Han',
     venue: 'IET Power Electronics, vol. 5, no. 7, pp. 1175–1187'
   },
   {

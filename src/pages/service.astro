@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { editorialRoles, reviewerAwards } from '../data/site';
+import { legacy } from '../data/legacy';
+const base = import.meta.env.BASE_URL;
+const linkTo = (href: string) => `${base}${href}`.replace(/\/+/g, '/');
+---
+
+<BaseLayout title="Service | Chi-Seng Lam" description="Editorial appointments, IEEE professional service, peer-review recognition, and invited seminars of Professor Chi-Seng Lam at the University of Macau.">
+  <PageHero
+    eyebrow="Service"
+    title="Editorial leadership and sustained technical service."
+    meta={[`${editorialRoles.length} editorial appointments`, `${legacy.seminarEvents.length + legacy.talkEvents.length} talks & demonstrations`]}
+  />
+
+  <section class="section white">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Editorial leadership</p>
+        <h2 class="subhead">Associate Editor</h2>
+        <ul class="clean-list">{editorialRoles.map((role) => <li>{role}</li>)}</ul>
+      </div>
+      <div>
+        <p class="eyebrow">Peer-review recognition</p>
+        <h2 class="subhead">Editorial awards</h2>
+        <ul class="clean-list">{reviewerAwards.map((award) => <li>{award}</li>)}</ul>
+        <p style="margin-top:32px;color:var(--muted)">Professor Lam has also delivered seven tutorials at IEEE conferences including IECON, IPEMC-ECCE Asia, PEDG, ISCAS, and APPEEC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Technical leadership</p>
+      <h2 class="subhead">IEEE service</h2>
+      <ul class="clean-list two-column-list">
+        <li>Founding Chair, IEEE Macau IES Chapter</li>
+        <li>Founding Chair, IEEE TEC Macau Chapter</li>
+        <li>Vice-Chair, IEEE IES Technical Committee on Power Electronics</li>
+        <li>Chair, Young Professionals in Circuits and Systems, IEEE CASS (2023–2024)</li>
+        <li>Chair, Power Quality Subcommittee, IEEE IES PEL Technical Committee (2020–2022)</li>
+        <li>Chair, IEEE Macau CAS Chapter (2017–2018)</li>
+        <li>Vice-Chair, IEEE Macau Section (2016–2020)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section legacy-section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Knowledge exchange</p><div><h2>Seminars and technical talks.</h2><p>Invited seminars hosted by the group and outreach, tutorial, and demonstration activity from 2014–2021, with photo highlights from each visit.</p></div></div>
+      <div class="talk-group">
+        <h3 class="subhead">Hosted seminars</h3>
+        {legacy.seminarEvents.map((item, i) => (
+          <details class="talk-card" open={i === 0 ? true : undefined}>
+            <summary>
+              <span class="talk-date">{item.date}</span>
+              <span class="talk-summary-text">
+                <strong>{item.title}</strong>
+                <span class="talk-speaker">{item.speaker}</span>
+              </span>
+            </summary>
+            <div class="talk-photos">
+              {item.images.map((img) => <img src={linkTo(img)} alt={item.title} loading="lazy" decoding="async" />)}
+            </div>
+          </details>
+        ))}
+      </div>
+      <div class="talk-group">
+        <h3 class="subhead">Technical talks &amp; demonstrations</h3>
+        {legacy.talkEvents.map((item) => (
+          <details class="talk-card">
+            <summary>
+              <span class="talk-date">{item.date}</span>
+              <span class="talk-summary-text"><strong>{item.title}</strong></span>
+            </summary>
+            <div class="talk-photos">
+              {item.images.map((img) => <img src={linkTo(img)} alt={item.title} loading="lazy" decoding="async" />)}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

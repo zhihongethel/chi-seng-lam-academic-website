@@ -2,11 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { highlyCitedPublications, profile, scholarlyMetrics, selectedPublications } from '../data/site';
-import { legacy } from '../data/legacy';
+import { booksAndChapters, conferencePapers, journalPapers, patents } from '../data/publications';
 ---
 
 <BaseLayout title="Publications | Chi-Seng Lam" description="Selected publications by Professor Chi-Seng Lam in power electronics, integrated circuits, renewable energy, and wireless power transfer.">
-  <PageHero eyebrow="Publications" title="Selected contributions in power electronics and integrated circuits." lead="A representative selection spanning journals and leading IEEE conferences. For the latest and complete record, consult Google Scholar, IEEE Xplore, or the official University of Macau profile." meta={['220+ technical papers', '175 IEEE Xplore records', '5 books']} />
+  <PageHero eyebrow="Publications" title="Selected contributions in power electronics and integrated circuits." lead="A representative selection spanning journals and leading IEEE conferences. For the latest and complete record, consult Google Scholar, IEEE Xplore, or the official University of Macau profile." meta={[`${booksAndChapters.length + patents.length + journalPapers.length + conferencePapers.length} listed entries`, `${journalPapers.length} journal papers`, `${booksAndChapters.length} books & chapters`]} />
 
   <section class="stats" aria-label="Research impact">
     <div class="container stats-grid">
@@ -48,6 +48,7 @@ import { legacy } from '../data/legacy';
           </article>
         ))}
       </div>
+      <p class="archive-note"><sup class="corr">*</sup> <strong>Corresponding author</strong>. Full list below marks Chi-Seng Lam in bold.</p>
       <div class="profile-links">
         <a class="button" href={profile.googleScholar} target="_blank" rel="noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
         <a class="button secondary" href={profile.ieeeXplore} target="_blank" rel="noreferrer">IEEE Xplore <span aria-hidden="true">↗</span></a>
@@ -59,23 +60,27 @@ import { legacy } from '../data/legacy';
 
   <section class="section legacy-section">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Complete record</p><div><h2>Publications.</h2></div></div>
+      <div class="section-head"><p class="eyebrow">Complete record</p><div><h2>Publications.</h2><p>Full list in the order of Professor Lam's master publication file — newest first within each category.</p></div></div>
       <details class="archive-details" open>
-        <summary><span>Patents</span><strong>{legacy.patents.length}</strong></summary>
-        <ol class="archive-list numbered-archive">{legacy.patents.map((item) => <li>{item}</li>)}</ol>
+        <summary><span>Books &amp; book chapters</span><strong>{booksAndChapters.length}</strong></summary>
+        <ol class="archive-list numbered-archive">{booksAndChapters.map((item) => <li set:html={item} />)}</ol>
       </details>
       <details class="archive-details" open>
-        <summary><span>Books & book chapters</span><strong>{legacy.booksAndChapters.length}</strong></summary>
-        <ol class="archive-list numbered-archive">{legacy.booksAndChapters.map((item) => <li>{item}</li>)}</ol>
+        <summary><span>Patents</span><strong>{patents.length}</strong></summary>
+        <ol class="archive-list numbered-archive">{patents.map((item) => <li set:html={item} />)}</ol>
       </details>
       <details class="archive-details">
-        <summary><span>Journal papers</span><strong>{legacy.legacyJournals.length}</strong></summary>
-        <ol class="archive-list numbered-archive">{legacy.legacyJournals.map((item) => <li>{item}</li>)}</ol>
+        <summary><span>Journal &amp; magazine papers</span><strong>{journalPapers.length}</strong></summary>
+        <ol class="archive-list numbered-archive">{journalPapers.map((item) => <li set:html={item} />)}</ol>
       </details>
       <details class="archive-details">
-        <summary><span>Conference papers</span><strong>{legacy.legacyConferences.length}</strong></summary>
-        <ol class="archive-list numbered-archive">{legacy.legacyConferences.map((item) => <li>{item}</li>)}</ol>
+        <summary><span>Conference papers</span><strong>{conferencePapers.length}</strong></summary>
+        <ol class="archive-list numbered-archive">{conferencePapers.map((item) => <li set:html={item} />)}</ol>
       </details>
+      <div class="archive-note pub-legend">
+        <p><strong>Chi-Seng Lam</strong> is indicated with “bold”.</p>
+        <p><strong>Corresponding author</strong> is indicated with “<sup class="corr">*</sup>”.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>
